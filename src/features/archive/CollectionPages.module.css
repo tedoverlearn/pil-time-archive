@@ -1,0 +1,48 @@
+.receipt, .rewards { display: grid; gap: .75rem; }
+.receipt { border-top: 4px solid #a78755; }
+.receiptHeader { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .55rem; }
+.receiptProgress { display: flex; align-items: center; gap: .6rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.receiptProgress progress { accent-color: var(--teal); max-width: 55%; }
+.stamp { display: inline-block; color: #7c3c32; border: 2px solid currentColor; padding: .15rem .6rem; letter-spacing: .08em; font-weight: 700; transform: rotate(-3deg); }
+.stamp[data-stamped=true] { animation: ink-stamp 300ms ease-out both; }
+@keyframes ink-stamp {
+  from { transform: scale(1.18) rotate(-7deg); opacity: .45; }
+  to { transform: scale(1) rotate(-3deg); opacity: 1; }
+}
+.findings { padding-left: 1.5rem; display: grid; gap: .9rem; }
+.findings li { padding: .6rem .4rem 0; border-top: 1px solid var(--line); }
+.findings p { margin-top: .3rem; color: var(--muted); }
+.rewards ul { padding-left: 1.3rem; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.peopleGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.personCard { padding: 0; overflow: hidden; }
+.personCard, .shelfCard { transition: box-shadow 160ms ease, border-color 160ms ease; }
+.personCard:focus-within, .shelfCard:focus-within { border-color: var(--teal); box-shadow: 0 6px 22px #20343e21; }
+.personCover { position: relative; isolation: isolate; background: var(--navy); color: #f8edd3; }
+.personCover::after { position: absolute; z-index: 0; content: ''; inset: 0; background: linear-gradient(90deg, #112931bd, #142b326e); }
+.personArt { height: 126px; min-height: 126px; }
+.monogram {
+  position: absolute; z-index: 1; left: .9rem; bottom: .9rem; display: grid; place-items: center;
+  width: 3rem; height: 3rem; border: 1px solid #dfc18c; background: #233d46; font: 700 1.35rem var(--serif);
+}
+.personEra { position: absolute; z-index: 1; inset: auto .85rem .95rem 4.55rem; font-size: .8rem; line-height: 1.35; }
+.cardCopy { display: grid; gap: .55rem; }
+.personCard .cardCopy { padding: 1rem; }
+.cardCopy h2 { line-height: 1.35; }
+.cardCopy h2 a { color: var(--ink); text-decoration-color: #9bacaa; }
+.cardCopy h2 a:hover { color: var(--teal); text-decoration-color: currentColor; }
+.cardCopy p { color: var(--muted); }
+@media (hover: hover) {
+  .personCard:hover, .shelfCard:hover { border-color: #80a29c; box-shadow: 0 6px 22px #20343e18; }
+}
+.shelves { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.shelves button { min-height: 44px; padding: .45rem .8rem; border: 1px solid var(--border); background: var(--surface); color: var(--navy); border-radius: 6px; }
+.shelves button[aria-pressed=true] { background: var(--teal); color: white; }
+.shelves span { margin-left: .35rem; }
+.timelineFilter { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin: 1rem 0; }
+.timelineFilter select { min-height: 44px; max-width: 100%; padding: .35rem .6rem; font: inherit; background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 5px; }
+.timeline { display: grid; gap: .75rem; list-style: none; padding: 0 0 0 1rem; border-left: 2px solid var(--border); }
+.timeline li[data-kind='未来假设'] > section { border-left: 3px solid #a78755; }
+@media (max-width: 660px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 870px) { .peopleGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 570px) { .peopleGrid { grid-template-columns: 1fr; } }

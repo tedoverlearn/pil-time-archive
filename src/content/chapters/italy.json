@@ -1,0 +1,122 @@
+{
+  "id": "CH01",
+  "number": "第一章",
+  "title": "中世纪的法律迷宫",
+  "period": "13—14 世纪 · 北意大利",
+  "objective": "眼前只有一宗羊毛纠纷，卷里却在问三件不同的事。找回各自的地点和理由，修复被叠在一起的档案。",
+  "caseId": "C01A",
+  "knowledgeIds": ["K04", "K05"],
+  "rewardIds": ["C01A", "accursius", "bartolus", "K04", "K05"],
+  "firstScene": "window",
+  "dialogue": [
+    {
+      "id": "window",
+      "speaker": "页灯",
+      "text": "异常回执上叠着两个地名。博洛尼亚和摩德纳。抄写员还在等我们把它们分开。",
+      "choices": [{ "id": "enter", "label": "进入抄写室", "next": "scribe" }]
+    },
+    {
+      "id": "scribe",
+      "speaker": "托马索",
+      "text": "三页都是为同一批羊毛。你要我给它写三个地方？",
+      "choices": [
+        { "id": "contract-first", "label": "先问这笔交易在哪里订立", "next": "contract" },
+        { "id": "hearing-first", "label": "先问是哪一地的法院在听证", "next": "hearing" }
+      ]
+    },
+    {
+      "id": "contract",
+      "speaker": "托马索",
+      "text": "契约在博洛尼亚写成，纸尾约的是到摩德纳交羊毛。过去我以为写一个地名就够了。",
+      "choices": [{ "id": "unfold", "label": "摊开三页卷纸", "next": "desk" }]
+    },
+    {
+      "id": "hearing",
+      "speaker": "托马索",
+      "text": "听证在摩德纳。迟交的货也约在那里交，可我找不到说这两件事该用同一理由的那一页。",
+      "choices": [{ "id": "unfold", "label": "摊开三页卷纸", "next": "desk" }]
+    },
+    {
+      "id": "desk",
+      "speaker": "调查员",
+      "text": "给每一页写它在回答的问题。第一页是怎么听证，第三页是为什么迟交还能追究。",
+      "choices": [{ "id": "study", "label": "查阅评注与案卷", "next": null }]
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01-01",
+      "title": "拼回三份原件",
+      "prompt": "把每张证据碎片配给它正在回答的问题。",
+      "groups": [
+        {"id":"fragment","title":"证据碎片","options":[
+          {"id":"delay-paper","label":"约定在摩德纳交货，但羊毛迟到了"},
+          {"id":"witness-paper","label":"摩德纳案桌上如何听取证人"},
+          {"id":"contract-paper","label":"博洛尼亚订立的合同约定了什么义务"}
+        ]}
+      ],
+      "rows": [
+        {"id":"procedure","label":"程序","slots":[{"groupId":"fragment","answer":"witness-paper","hint":"先找涉及法庭如何听证的那张纸。"}]},
+        {"id":"contract","label":"合同本身","slots":[{"groupId":"fragment","answer":"contract-paper","hint":"这部分问双方原来承诺了什么。"}]},
+        {"id":"delay","label":"履行迟延","slots":[{"groupId":"fragment","answer":"delay-paper","hint":"找出约定交付与实际未按时交付之间的差异。"}]}
+      ],
+      "hint": "三张纸都涉及同一批羊毛。先读每页在问什么，再看地名。",
+      "explanation": "评注按所问事项区分适用联系。如何听取证人属于程序，合同约定的交付义务属于合同本身，迟到后的处理则是履行迟延的问题。",
+      "sourceIds": ["H05"]
+    },
+    {
+      "id": "Q01-02",
+      "title": "一座城的两个联系",
+      "prompt": "为三项争点各选一个地点和理由。地点标签可以重复使用。",
+      "groups": [
+        {"id":"place","title":"地点","options":[{"id":"bologna","label":"博洛尼亚"},{"id":"modena","label":"摩德纳"}]},
+        {"id":"reason","title":"连接理由","options":[{"id":"forum","label":"审理地"},{"id":"formation","label":"合同订立地"},{"id":"performance","label":"约定履行地"}]},
+        {"id":"disposition","title":"异常批注处置","options":[{"id":"return","label":"退回异常索引"},{"id":"retain","label":"收入正式卷宗"}]}
+      ],
+      "rows": [
+        {"id":"procedure","label":"程序 · 听取证人","slots":[
+          {"groupId":"place","answer":"modena","hint":"本案设在哪座城的法庭审理？"},
+          {"groupId":"reason","answer":"forum","hint":"这一问在处理如何听证，找主持诉讼的地方。"}
+        ]},
+        {"id":"contract","label":"合同 · 原有的交付义务","slots":[
+          {"groupId":"place","answer":"bologna","hint":"回看契约开始生效前的订立地点。"},
+          {"groupId":"reason","answer":"formation","hint":"这一问关注双方如何订立合同，与迟交是两件事。"}
+        ]},
+        {"id":"delay","label":"迟延 · 没有按时交货","slots":[
+          {"groupId":"place","answer":"modena","hint":"找合同上原定接收羊毛的地方。"},
+          {"groupId":"reason","answer":"performance","hint":"这一问关心货物本该交到哪里。"}
+        ]},
+        {"id":"annotation","label":"异常索引：「三个争点全看订约地」","slots":[
+          {"groupId":"disposition","answer":"return","hint":"对照你给程序与迟延找出的联系。"}
+        ]}
+      ],
+      "hint": "摩德纳在案卷里扮演两个角色。你现在是在组织听证，还是在追查哪里应当交货？",
+      "explanation": "在本章采用的巴托鲁斯评注中，程序联系审理地，合同本身联系订约地，迟延联系约定履行地。摩德纳在两栏出现，因为它既是审理地，也是约定履行地。",
+      "sourceIds": ["H05"]
+    },
+    {
+      "id": "Q01-03",
+      "title": "可写进释文的结论",
+      "prompt": "给归档释文选一个能成立的结论，再写清它的限度。",
+      "groups": [
+        {"id":"finding","title":"结论候选","options":[
+          {"id":"damages","label":"已经算出迟延赔偿"},
+          {"id":"connections","label":"已经找到判断各争点所用的联系"},
+          {"id":"roman-direct","label":"罗马《法典》原条直接决定羊毛争议"}
+        ]},
+        {"id":"limit","title":"应附的限定","options":[
+          {"id":"file-id","label":"只需补上案卷编号"},
+          {"id":"local-rules","label":"仍需查地方习惯"}
+        ]}
+      ],
+      "rows": [
+        {"id":"finding","label":"释文结论","slots":[{"groupId":"finding","answer":"connections","hint":"目前核对的是各争点的连接地点与理由。"}]},
+        {"id":"limit","label":"仍需核查","slots":[{"groupId":"limit","answer":"local-rules","hint":"金额需要相应的实体习惯作为依据。"}]}
+      ],
+      "hint": "卷里有关于迟延赔偿的具体规则或金额吗？",
+      "explanation": "评注帮助我们确定各争点所用的联系。本案没有给出实体规则的完整内容，迟延的具体法律后果仍需查找当时的地方习惯。巴托鲁斯借罗马法文本解释地方规则，其评注与罗马法原条是不同材料。",
+      "sourceIds": ["H05"]
+    }
+  ],
+  "closing": "托马索提起覆盖三页纸的印章。程序、契约和迟延各有了自己的索引。页灯发现，一份港口账册也有相同的印痕，于是把它留在待复核记录里。"
+}

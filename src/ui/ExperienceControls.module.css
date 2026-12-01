@@ -1,0 +1,26 @@
+.settingsButton {
+  min-height: 44px; padding: .4rem .7rem; border: 1px solid #657e87; border-radius: 5px;
+  color: #f3ebd9; background: #243e49; font: inherit; font-size: .85rem;
+}
+.settingsButton:hover { background: #33545f; border-color: #b9a47a; }
+.settings {
+  color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-top: 4px solid #a78755;
+  border-radius: 8px; width: min(calc(100% - 2rem), 450px); padding: clamp(1rem, 4vw, 1.7rem);
+  max-height: calc(100dvh - 2rem); box-shadow: 0 20px 90px #12252b50;
+}
+.settings::backdrop { background: #132931a8; }
+.settings h2 { margin-bottom: .8rem; }
+.options { display: grid; gap: .25rem; margin-bottom: 1rem; }
+.options label { display: flex; align-items: start; gap: .65rem; padding: .7rem 0; min-height: 44px; cursor: pointer; border-top: 1px solid var(--line); }
+.options input { width: 1.1rem; height: 1.1rem; margin-top: .3rem; accent-color: var(--teal); }
+.options span, .options small { display: block; }
+.options small { color: var(--muted); }
+.close { min-height: 44px; padding: .45rem 1rem; border: 1px solid var(--teal); border-radius: 5px; color: white; background: var(--teal); }
+.announcer { position: fixed; z-index: 12; inset: auto 1rem 1rem auto; pointer-events: none; max-width: calc(100% - 2rem); }
+.toast {
+  display: grid; gap: .15rem; padding: .75rem 1rem; color: #f8f5e9; background: #20343e;
+  border-radius: 6px; border-left: 4px solid #e5b664; box-shadow: 0 6px 24px #162d3550;
+  animation: archive-enter 240ms ease-out both;
+}
+.toast strong { color: #f3ca86; font-size: .85rem; }
+@media (max-width: 600px) { .announcer { position: static; margin: 0 auto; } }
